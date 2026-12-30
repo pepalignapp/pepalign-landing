@@ -160,25 +160,27 @@
 
 <div data-custom-class="body">
 <h1>CONSUMER HEALTH DATA PRIVACY POLICY</h1>
-<div data-custom-class="subtitle">Last Updated: October 07, 2026</div>
+<div data-custom-class="subtitle">Last Updated: December 30, 2026</div>
 
 <p>This Consumer Health Data Privacy Policy supplements the Pepalign <a data-custom-class="link" href="/privacy">Privacy Policy</a> and applies specifically to personal health and wellness information regulated under the Washington My Health My Data Act (MHMDA), Nevada SB 370, and applicable state consumer privacy statutes.</p>
 
 <h2>1. Categories of Consumer Health Data We Collect</h2>
 <p>Pepalign collects only the information you voluntarily input into the application to maintain your personal wellness records, including:</p>
 <ul>
-<li>Health, wellness, and peptide protocol entries (compound names, doses, schedules, and your own notes).</li>
-<li>Body metrics (weight, measurements, and check-in logs).</li>
-<li>User-uploaded progress photographs.</li>
-<li>Text inputs and queries submitted to interactive AI features (Pep-i and Describe Your Protocol).</li>
+<li>Health, wellness, and peptide protocol entries (compound names, doses, schedules, start and end dates, supply counts, and your own notes).</li>
+<li>Dose history (logged and skipped doses, times, injection sites, and notes).</li>
+<li>Weight entries and weight goals.</li>
+<li>Check-ins (mood, feelings, side effects, self-care actions, and notes).</li>
+<li>Progress photographs you add.</li>
+<li>Messages and text you submit to our optional AI features (Pep-i and Describe Your Protocol).</li>
 </ul>
 
 <h2>2. Purpose of Collection and How We Use Health Data</h2>
 <p>We collect and process your consumer health data solely as necessary to provide the services you request, including:</p>
 <ul>
-<li>Displaying your schedules, calculating reconstitution math, and triggering local on-device reminders.</li>
+<li>Displaying your schedules and dose history, estimating when your supply will run out based on the doses you log, and triggering on-device reminders.</li>
 <li>Rendering visual logs, body metric charts, and user-generated PDF progress reports.</li>
-<li>Processing prompt inputs in real time through our AI subprocessor (Google Cloud / Gemini API) to populate forms and answer user queries.</li>
+<li>Answering your Pep-i questions and filling in the entry form from text you type, using Google's Gemini API, as described in Section 3.</li>
 </ul>
 <p><strong>We do not sell, rent, monetize, or share your consumer health data with data brokers, advertisers, or third-party marketing networks.</strong></p>
 
@@ -186,7 +188,18 @@
 <p>To operate Pepalign, we disclose health data strictly to contracted service providers who process data on our behalf under confidentiality agreements:</p>
 <ul>
 <li><strong>Google Cloud Platform / Firebase:</strong> Secure database storage, authentication, and encrypted cloud asset storage.</li>
-<li><strong>Google Cloud AI (Gemini API):</strong> Real-time processing of user-submitted AI prompts. Inputs are processed to provide the feature and are not used to train AI models.</li>
+<li><strong>Google (Gemini API):</strong> Powers Pep-i and Describe Your Protocol. Both are optional, and nothing is sent to Gemini unless you use them.
+<p>When you ask Pep-i a question, we send:</p>
+<ul>
+<li>your message and the current conversation;</li>
+<li>today's date;</li>
+<li>for each active protocol: its name, dose, schedule, start date, day count, last logged date, and how many doses were logged, not logged, or skipped in the last 14 days; and</li>
+<li>the date, mood, and feelings from up to five check-ins in the last 14 days, including feelings you typed yourself.</li>
+</ul>
+<p>When you use Describe Your Protocol, we send the text you type and today's date.</p>
+<p>We do not include your name, email, weight, photos, notes, side effects, injection sites, supply, or ended or paused protocols, unless you type them yourself.</p>
+<p>Pep-i uses Google Search to help answer questions. Google stores the prompts, the information sent with them, and the responses for 30 days to provide and maintain this search feature. Google also keeps Gemini prompts, related information, and responses for up to 55 days to detect abuse, and authorized Google employees may review flagged content. Google does not use this content to improve its products.</p>
+</li>
 <li><strong>RevenueCat &amp; Apple:</strong> In-app purchase verification and subscription status management (does not receive health logs).</li>
 </ul>
 
