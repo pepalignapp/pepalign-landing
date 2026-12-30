@@ -4,54 +4,167 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>End User License Agreement | PepAlign</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <style id="pepalign-legal-theme">
+      /* Pepalign dark theme for the Termly-generated legal pages. Styling only — the legal text is untouched.
+         Termly ships its own !important colors (black headings, grey body, blue links) and inline styles,
+         so every override below is scoped under body.legal-page and marked !important to win over both. */
+      :root {
+        color-scheme: dark;
+        --bg: #080c0b;
+        --text: #d9e2e0;
+        --heading: #ffffff;
+        --muted: #8a9e9b;
+        --accent: #2dd4bf;
+        --accent-hover: #5eead4;
+        --border: rgba(255, 255, 255, 0.14);
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      body.legal-page {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.7;
+        max-width: 42rem; /* readable line length (~75 characters) */
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+      }
+      @media (min-width: 768px) {
+        body.legal-page { padding: 3rem 2rem 4rem; }
+      }
+      ::selection { background: rgba(45, 212, 191, 0.3); color: #ffffff; }
+
+      /* Back to Home */
+      .legal-back {
+        display: inline-block;
+        margin-bottom: 2rem;
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .legal-back:hover, .legal-back:focus-visible { color: var(--accent-hover); text-decoration: underline; }
+
+      /* Body copy: readable off-white, comfortable size and line height, long URLs wrap on phones */
+      body.legal-page [data-custom-class='body'],
+      body.legal-page [data-custom-class='body'] * {
+        color: var(--text) !important;
+        font-family: var(--font) !important;
+        font-size: 16px !important;
+        line-height: 1.7 !important;
+        background: transparent !important;
+        overflow-wrap: break-word;
+      }
+
+      /* Headings and bold text: bold white */
+      body.legal-page [data-custom-class='body'] :is(h1, h2, h3, h4, strong, b),
+      body.legal-page [data-custom-class='body'] :is(h1, h2, h3, h4, strong, b) *,
+      body.legal-page [data-custom-class='body'] :is([data-custom-class='title'], [data-custom-class='heading_1'], [data-custom-class='heading_2']),
+      body.legal-page [data-custom-class='body'] :is([data-custom-class='title'], [data-custom-class='heading_1'], [data-custom-class='heading_2']) * {
+        color: var(--heading) !important;
+        font-weight: 700 !important;
+      }
+      body.legal-page [data-custom-class='body'] h1,
+      body.legal-page [data-custom-class='body'] h1 *,
+      body.legal-page [data-custom-class='body'] [data-custom-class='title'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='title'] * {
+        font-size: 30px !important;
+        line-height: 1.25 !important;
+        letter-spacing: -0.01em;
+      }
+      body.legal-page [data-custom-class='body'] h1 { margin: 0 0 0.5rem; }
+      body.legal-page [data-custom-class='body'] h2,
+      body.legal-page [data-custom-class='body'] h2 *,
+      body.legal-page [data-custom-class='body'] [data-custom-class='heading_1'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='heading_1'] * {
+        font-size: 22px !important;
+        line-height: 1.35 !important;
+      }
+      body.legal-page [data-custom-class='body'] h2 { margin: 2.5rem 0 0.75rem; }
+      body.legal-page [data-custom-class='body'] h3,
+      body.legal-page [data-custom-class='body'] h3 *,
+      body.legal-page [data-custom-class='body'] [data-custom-class='heading_2'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='heading_2'] * {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+      }
+      body.legal-page [data-custom-class='body'] h3 { margin: 1.75rem 0 0.5rem; }
+      @media (max-width: 480px) {
+        body.legal-page [data-custom-class='body'] h1,
+        body.legal-page [data-custom-class='body'] h1 *,
+        body.legal-page [data-custom-class='body'] [data-custom-class='title'],
+        body.legal-page [data-custom-class='body'] [data-custom-class='title'] * { font-size: 26px !important; }
+        body.legal-page [data-custom-class='body'] h2,
+        body.legal-page [data-custom-class='body'] h2 *,
+        body.legal-page [data-custom-class='body'] [data-custom-class='heading_1'],
+        body.legal-page [data-custom-class='body'] [data-custom-class='heading_1'] * { font-size: 20px !important; }
+      }
+
+      /* "Last updated" line */
+      body.legal-page [data-custom-class='body'] [data-custom-class='subtitle'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='subtitle'] * {
+        color: var(--muted) !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+      }
+
+      /* Links: teal accent, never default blue */
+      body.legal-page a,
+      body.legal-page a *,
+      body.legal-page [data-custom-class='body'] a,
+      body.legal-page [data-custom-class='body'] a *,
+      body.legal-page [data-custom-class='body'] [data-custom-class='link'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='link'] * {
+        color: var(--accent) !important;
+        text-decoration-color: rgba(45, 212, 191, 0.45);
+        text-underline-offset: 2px;
+      }
+      body.legal-page [data-custom-class='body'] a:hover,
+      body.legal-page [data-custom-class='body'] a:hover *,
+      body.legal-page [data-custom-class='body'] a:focus-visible { color: var(--accent-hover) !important; text-decoration-color: currentColor; }
+
+      /* Lists */
+      body.legal-page [data-custom-class='body'] :is(ul, ol) { padding-left: 1.5rem !important; margin: 0.5rem 0; }
+      body.legal-page [data-custom-class='body'] li { margin: 0.25rem 0; }
+      body.legal-page [data-custom-class='body'] li::marker { color: var(--muted); }
+
+      /* Tables (Privacy Policy categories): visible borders on dark; columns fit the screen on phones */
+      body.legal-page [data-custom-class='body'] table {
+        width: 100% !important;
+        border-collapse: collapse;
+        margin: 1rem 0;
+      }
+      body.legal-page [data-custom-class='body'] :is(td, th) {
+        border: 1px solid var(--border) !important;
+        padding: 0.6rem 0.75rem !important;
+        vertical-align: top;
+      }
+      @media (max-width: 480px) {
+        body.legal-page [data-custom-class='body'] :is(td, th),
+        body.legal-page [data-custom-class='body'] :is(td, th) * { font-size: 14px !important; }
+        body.legal-page [data-custom-class='body'] :is(td, th) { padding: 0.5rem !important; }
+      }
+
+      .legal-footer {
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      .legal-footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; margin-bottom: 0.75rem; font-size: 14px; }
+    </style>
 </head>
-<body class="bg-[#050505] text-[#F9F9F9] p-6 md:p-12 max-w-4xl mx-auto font-sans leading-relaxed">
-    <a href="/" class="text-emerald-400 hover:underline mb-8 inline-block">&larr; Back to Home</a>
+<body class="legal-page">
+    <a href="/" class="legal-back">&larr; Back to Home</a>
     
-    <style>
-  [data-custom-class='body'], [data-custom-class='body'] * {
-          background: transparent !important;
-        }
-[data-custom-class='title'], [data-custom-class='title'] * {
-          font-family: Arial !important;
-font-size: 26px !important;
-color: #000000 !important;
-        }
-[data-custom-class='subtitle'], [data-custom-class='subtitle'] * {
-          font-family: Arial !important;
-color: #595959 !important;
-font-size: 14px !important;
-        }
-[data-custom-class='heading_1'], [data-custom-class='heading_1'] * {
-          font-family: Arial !important;
-font-size: 19px !important;
-color: #000000 !important;
-        }
-[data-custom-class='heading_2'], [data-custom-class='heading_2'] * {
-          font-family: Arial !important;
-font-size: 17px !important;
-color: #000000 !important;
-        }
-[data-custom-class='body_text'], [data-custom-class='body_text'] * {
-          color: #595959 !important;
-font-size: 14px !important;
-font-family: Arial !important;
-        }
-[data-custom-class='link'], [data-custom-class='link'] * {
-          color: #3030F1 !important;
-font-size: 14px !important;
-font-family: Arial !important;
-word-break: break-word !important;
-        }
-</style>
 
       <div data-custom-class="body">
       <div align="center" style="text-align: left;"><div align="center" class="MsoNormal" style="text-align: left; line-height: 150%;"><div align="center" class="MsoNormal" style="text-align:center;line-height:150%;"><a name="_2cipo4yr3w5d"></a><div align="center" class="MsoNormal" style="line-height: 22.5px;"><div align="center" class="MsoNormal" style="line-height: 150%;"><a name="_gm5sejt4p02f"></a><div align="center" class="MsoNormal" data-custom-class="title" style="text-align: left; line-height: 1.5;"><strong><span style="line-height: 1.5; font-size: 26px;"><h1>END USER <bdt class="block-component"></bdt>LICENSE<bdt class="statement-end-if-in-editor"></bdt> AGREEMENT</h1></span></strong></div><div align="center" class="MsoNormal" style="line-height: 22.5px; text-align: left;"><a name="_7m5b3xg56u7y"></a></div></div></div><div align="center" class="MsoNormal" style="line-height: 17.25px; text-align: left;"><span style="font-size: 11pt; line-height: 16.8667px;"><strong><span data-custom-class="body_text"><span style="color: rgb(89, 89, 89);">Last updated</span> </span></strong><bdt class="question"><strong><span data-custom-class="body_text">December 30, 2026</span></strong></bdt></span></div><div align="center" class="MsoNormal" style="line-height: 17.25px; text-align: left;"><br></div><div align="center" class="MsoNormal" style="line-height: 17.25px; text-align: left;"><span style="font-size: 11pt; line-height: 16.8667px;"><br></span></div></div></div><div align="center" class="MsoNormal" style="text-align: left; line-height: 150%;"><br></div><div align="center" class="MsoNormal" style="text-align: left; line-height: 150%;"><div class="MsoNormal" data-custom-class="heading_1" style="line-height: 115%;"><a name="_a7mwfgcrtsqn"></a></div><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;
 Arial;mso-fareast-font-family:Calibri;color:#595959;mso-themecolor:text1;
-mso-themetint:166;"><bdt class="question">Pepalign</bdt> is licensed to You (End-User) by <bdt class="question">Alec Miranda</bdt>, located<bdt class="block-component"></bdt> and registered<bdt class="statement-end-if-in-editor"></bdt> at <bdt class="question">625 W Palm Ave, CMB #1697</bdt>,<span style="font-size:11.0pt;line-height:115%;
+mso-themetint:166;"><bdt class="question">Pepalign</bdt> is licensed to You (End-User) by <bdt class="question">Alec Miranda</bdt>, located<bdt class="block-component"></bdt> and registered<bdt class="statement-end-if-in-editor"></bdt> at <bdt class="question">751 S Weir Canyon Rd, Ste 157-1069</bdt>,<span style="font-size:11.0pt;line-height:115%;
 Arial;mso-fareast-font-family:Calibri;color:#595959;mso-themecolor:text1;
-mso-themetint:166;"><bdt class="block-component"></bdt> <bdt class="question">Orange</bdt>, <bdt class="block-component"></bdt><bdt class="question">__________</bdt><bdt class="block-component"></bdt> <bdt class="question">92868</bdt><span style="font-size: 15px;"><bdt class="block-component"></bdt><bdt class="block-component"></bdt>, <bdt class="question">United States</bdt><bdt class="statement-end-if-in-editor"></bdt><bdt class="block-component"></bdt> </span></span>( <bdt class="block-component"></bdt>"<strong>Licensor</strong>"<bdt class="statement-end-if-in-editor"></bdt>), for use only under the terms of this <bdt class="block-component"></bdt>License<bdt class="statement-end-if-in-editor"></bdt> Agreement.<bdt class="block-component"></bdt></bdt></span></bdt></span></span></span></span></span></span></span><span style="font-size: 15px; line-height: 115%; font-family: Arial; color: rgb(89, 89, 89);"><span style="font-size:11.0pt;line-height:115%;
+mso-themetint:166;"><bdt class="block-component"></bdt> <bdt class="question">Anaheim Hills</bdt>, <bdt class="block-component"></bdt><bdt class="question">CA</bdt><bdt class="block-component"></bdt> <bdt class="question">92808</bdt><span style="font-size: 15px;"><bdt class="block-component"></bdt><bdt class="block-component"></bdt>, <bdt class="question">United States</bdt><bdt class="statement-end-if-in-editor"></bdt><bdt class="block-component"></bdt> </span></span>( <bdt class="block-component"></bdt>"<strong>Licensor</strong>"<bdt class="statement-end-if-in-editor"></bdt>), for use only under the terms of this <bdt class="block-component"></bdt>License<bdt class="statement-end-if-in-editor"></bdt> Agreement.<bdt class="block-component"></bdt></bdt></span></bdt></span></span></span></span></span></span></span><span style="font-size: 15px; line-height: 115%; font-family: Arial; color: rgb(89, 89, 89);"><span style="font-size:11.0pt;line-height:115%;
 Arial;mso-fareast-font-family:Calibri;color:#595959;mso-themecolor:text1;
 mso-themetint:166;"><span style="font-size:11.0pt;line-height:115%;
 Arial;mso-fareast-font-family:Calibri;color:#595959;mso-themecolor:text1;
@@ -99,8 +212,8 @@ Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;">(iii) claims aris
 Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;">, including in connection with Your Licensed Application’s use of the HealthKit and HomeKit</span> <bdt class="statement-end-if-in-editor"></bdt>.</span></div></bdt></bdt></bdt></div><div style="text-align: left; line-height: 1.5;"><br></div><div style="text-align: left; line-height: 1;"><bdt class="block-container if" data-type="if" id="87a7471d-cf82-1032-fdf8-601d37d7b017"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="heading_1" id="compliance" style="line-height: 17.25px;"><strong><span style="line-height: 24.5333px; color: black; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><span style="font-size: 19px; line-height: 1.5;"><strong><h2>11. LEGAL COMPLIANCE</h2></strong></span></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></div></bdt></bdt></bdt></div><div style="text-align: left; line-height: 1;"><bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="font-size: 14.6667px; line-height: 1.5;"><span style="font-size: 15px; line-height: 16.8667px; color: rgb(89, 89, 89);">You represent and warrant that You are not located in a country that is subject to a US Government embargo, or that has been designated by the US Government as a <bdt class="block-component"></bdt>"terrorist supporting"<bdt class="statement-end-if-in-editor"></bdt> country; and that You are not listed on any US Government list of prohibited or restricted parties.</span></div></bdt></bdt></bdt></div><div style="line-height: 1.5;"><br></div><div style="text-align: left; line-height: 1;"><bdt class="block-container if" data-type="if" id="923fc4bc-b171-82ba-b6eb-0a13c12d1b6b"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="heading_1" id="contact" style="line-height: 115%;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; color: black; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><span style="font-size: 19px; line-height: 1.5;"><strong><h2>12. CONTACT INFORMATION</h2></strong></span></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></div></bdt></bdt></bdt></div><div style="text-align: left; line-height: 1;"><bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
 Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;">For general inquiries, complaints, questions or claims concerning the Licensed Application, please contact:</span></div>          <div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
 Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;"><bdt class="question">Alec Miranda</bdt><bdt class="block-component"></bdt></span></div></bdt></bdt></bdt> <bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
-Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;"><bdt class="question">625 W Palm Ave, CMB #1697</bdt><bdt class="block-component"></bdt></span></div></bdt></bdt></bdt> <bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
-Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;"><bdt class="question">Orange</bdt>, <bdt class="block-component"></bdt><bdt class="block-component"></bdt><bdt class="question">__________</bdt><bdt class="statement-end-if-in-editor"></bdt><bdt class="block-component"></bdt> <bdt class="question">92868</bdt></span></span></div></bdt></bdt></bdt> <bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><bdt class="block-component"></bdt><bdt class="block-component"></bdt><bdt class="question">United States</bdt><bdt class="statement-end-if-in-editor"></bdt><bdt class="block-component"></bdt><bdt class="else-block"></bdt></span></bdt></span></div></bdt></bdt></bdt> <bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
+Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;"><bdt class="question">751 S Weir Canyon Rd, Ste 157-1069</bdt><bdt class="block-component"></bdt></span></div></bdt></bdt></bdt> <bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
+Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;"><bdt class="question">Anaheim Hills</bdt>, <bdt class="block-component"></bdt><bdt class="block-component"></bdt><bdt class="question">CA</bdt><bdt class="statement-end-if-in-editor"></bdt><bdt class="block-component"></bdt> <bdt class="question">92808</bdt></span></span></div></bdt></bdt></bdt> <bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px;"><bdt class="block-component"></bdt><bdt class="block-component"></bdt><bdt class="question">United States</bdt><bdt class="statement-end-if-in-editor"></bdt><bdt class="block-component"></bdt><bdt class="else-block"></bdt></span></bdt></span></div></bdt></bdt></bdt> <bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
 Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;"><bdt class="question"><a target="_blank" data-custom-class="link" href="mailto:support@pepalign.app">support@pepalign.app</a></bdt></span></div></bdt></bdt></bdt></div><div style="text-align: left; line-height: 1.5;"><br></div><div style="text-align: left; line-height: 1;"><bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="heading_1" id="termination" style="line-height: 1.5;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; color: black; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><span style="font-size: 19px; line-height: 1.5;"><strong><h2>13. TERMINATION</h2></strong></span></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></div></bdt></bdt></bdt></div><div style="text-align: left; line-height: 1;"><bdt class="block-container if" data-type="if"><bdt data-type="conditional-block"><bdt data-type="body"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
 Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;">The <bdt class="block-component"></bdt>license<bdt class="statement-end-if-in-editor"></bdt> is valid until terminated by <bdt class="question">Alec Miranda</bdt> or by You. Your rights under this <bdt class="block-component"></bdt>license<bdt class="statement-end-if-in-editor"></bdt> will terminate automatically and without notice from <bdt class="question">Alec Miranda</bdt> if You fail to adhere to any term(s) of this <bdt class="block-component"></bdt>license<bdt class="statement-end-if-in-editor"></bdt>. Upon <bdt class="block-component"></bdt>License<bdt class="statement-end-if-in-editor"></bdt> termination, You shall stop all use of the Licensed Application, and destroy all copies, full or partial, of the Licensed Application.</span></div></bdt></bdt></bdt></div><div style="text-align: left; line-height: 1.5;"><br></div><div style="text-align: left;"><div class="MsoNormal" data-custom-class="heading_1" id="thirdparty" style="line-height: 1.5;"><a name="_k3mndam4w6w1"></a><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; color: black; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><span style="font-size: 19px; line-height: 1.5;"><strong><h2>14. THIRD-PARTY TERMS OF AGREEMENTS AND BENEFICIARY</h2></strong></span></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></div></div><div style="text-align: left;"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size: 15px; line-height: 115%; font-family: Arial; color: rgb(89, 89, 89);"><bdt class="question">Alec Miranda</bdt> represents and warrants that <bdt class="question">Alec Miranda</bdt> will comply with applicable third-party terms of agreement when using Licensed Application.</span></div></div><div style="text-align: left; line-height: 1;"><br></div><div style="text-align: left;"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
 Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;">In Accordance with Section 9 of the <bdt class="block-component"></bdt>"Instructions for Minimum Terms of Developer's End-User License Agreement," <bdt class="statement-end-if-in-editor"></bdt><bdt class="block-component"></bdt>both Apple and Google and their<bdt class="block-component"></bdt> subsidiaries shall be third-party beneficiaries of this End User <bdt class="block-component"></bdt>License<bdt class="statement-end-if-in-editor"></bdt> Agreement and — upon Your acceptance of the terms and conditions of this <bdt class="block-component"></bdt>License<bdt class="statement-end-if-in-editor"></bdt> Agreement, <bdt class="block-component"></bdt>both Apple and Google<bdt class="block-component"></bdt> will have the right (and will be deemed to have accepted the right) to enforce this End User <bdt class="block-component"></bdt>License<bdt class="statement-end-if-in-editor"></bdt> Agreement against You as a third-party beneficiary thereof.</span></div></div><div style="text-align: left;"><div class="MsoNormal" style="line-height: 1.5;"><br></div><div class="MsoNormal" data-custom-class="heading_1" id="ipr" style="line-height: 1.5;"><a name="_e2dep1hfgltt"></a><strong><span style="line-height: 115%; font-family: Arial;"><span style="font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; color: black; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 24.5333px; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><strong><span style="line-height: 115%; font-family: Arial; font-size: 19px;"><span style="font-size: 19px; line-height: 1.5;"><strong><h2>15. INTELLECTUAL PROPERTY RIGHTS</h2></strong></span></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></strong></span></span></strong></div></div><div style="text-align: left;"><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="font-size:11.0pt;line-height:115%;font-family:Arial;
@@ -136,12 +249,12 @@ Calibri;color:#595959;mso-themecolor:text1;mso-themetint:166;"><span style="font
     </style>
       </div>
 
-    <footer class="mt-16 pt-6 border-t border-white/10 text-xs text-gray-500 text-center">
-        <nav class="mb-3 text-sm flex flex-wrap justify-center gap-x-5 gap-y-2" aria-label="Legal">
-            <a href="/privacy" class="text-emerald-400 hover:underline">Privacy</a>
-            <a href="/terms" class="text-emerald-400 hover:underline">Terms</a>
-            <a href="/contact" class="text-emerald-400 hover:underline">Contact</a>
-            <a href="/health-privacy" class="text-emerald-400 hover:underline">Consumer Health Data Privacy Policy</a>
+    <footer class="legal-footer">
+        <nav class="legal-footer-nav" aria-label="Legal">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/contact">Contact</a>
+            <a href="/health-privacy">Consumer Health Data Privacy Policy</a>
         </nav>
         &copy; 2026 PepAlign. All rights reserved.
     </footer>

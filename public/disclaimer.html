@@ -4,47 +4,160 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Disclaimer | PepAlign</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <style id="pepalign-legal-theme">
+      /* Pepalign dark theme for the Termly-generated legal pages. Styling only — the legal text is untouched.
+         Termly ships its own !important colors (black headings, grey body, blue links) and inline styles,
+         so every override below is scoped under body.legal-page and marked !important to win over both. */
+      :root {
+        color-scheme: dark;
+        --bg: #080c0b;
+        --text: #d9e2e0;
+        --heading: #ffffff;
+        --muted: #8a9e9b;
+        --accent: #2dd4bf;
+        --accent-hover: #5eead4;
+        --border: rgba(255, 255, 255, 0.14);
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      body.legal-page {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.7;
+        max-width: 42rem; /* readable line length (~75 characters) */
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+      }
+      @media (min-width: 768px) {
+        body.legal-page { padding: 3rem 2rem 4rem; }
+      }
+      ::selection { background: rgba(45, 212, 191, 0.3); color: #ffffff; }
+
+      /* Back to Home */
+      .legal-back {
+        display: inline-block;
+        margin-bottom: 2rem;
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .legal-back:hover, .legal-back:focus-visible { color: var(--accent-hover); text-decoration: underline; }
+
+      /* Body copy: readable off-white, comfortable size and line height, long URLs wrap on phones */
+      body.legal-page [data-custom-class='body'],
+      body.legal-page [data-custom-class='body'] * {
+        color: var(--text) !important;
+        font-family: var(--font) !important;
+        font-size: 16px !important;
+        line-height: 1.7 !important;
+        background: transparent !important;
+        overflow-wrap: break-word;
+      }
+
+      /* Headings and bold text: bold white */
+      body.legal-page [data-custom-class='body'] :is(h1, h2, h3, h4, strong, b),
+      body.legal-page [data-custom-class='body'] :is(h1, h2, h3, h4, strong, b) *,
+      body.legal-page [data-custom-class='body'] :is([data-custom-class='title'], [data-custom-class='heading_1'], [data-custom-class='heading_2']),
+      body.legal-page [data-custom-class='body'] :is([data-custom-class='title'], [data-custom-class='heading_1'], [data-custom-class='heading_2']) * {
+        color: var(--heading) !important;
+        font-weight: 700 !important;
+      }
+      body.legal-page [data-custom-class='body'] h1,
+      body.legal-page [data-custom-class='body'] h1 *,
+      body.legal-page [data-custom-class='body'] [data-custom-class='title'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='title'] * {
+        font-size: 30px !important;
+        line-height: 1.25 !important;
+        letter-spacing: -0.01em;
+      }
+      body.legal-page [data-custom-class='body'] h1 { margin: 0 0 0.5rem; }
+      body.legal-page [data-custom-class='body'] h2,
+      body.legal-page [data-custom-class='body'] h2 *,
+      body.legal-page [data-custom-class='body'] [data-custom-class='heading_1'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='heading_1'] * {
+        font-size: 22px !important;
+        line-height: 1.35 !important;
+      }
+      body.legal-page [data-custom-class='body'] h2 { margin: 2.5rem 0 0.75rem; }
+      body.legal-page [data-custom-class='body'] h3,
+      body.legal-page [data-custom-class='body'] h3 *,
+      body.legal-page [data-custom-class='body'] [data-custom-class='heading_2'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='heading_2'] * {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+      }
+      body.legal-page [data-custom-class='body'] h3 { margin: 1.75rem 0 0.5rem; }
+      @media (max-width: 480px) {
+        body.legal-page [data-custom-class='body'] h1,
+        body.legal-page [data-custom-class='body'] h1 *,
+        body.legal-page [data-custom-class='body'] [data-custom-class='title'],
+        body.legal-page [data-custom-class='body'] [data-custom-class='title'] * { font-size: 26px !important; }
+        body.legal-page [data-custom-class='body'] h2,
+        body.legal-page [data-custom-class='body'] h2 *,
+        body.legal-page [data-custom-class='body'] [data-custom-class='heading_1'],
+        body.legal-page [data-custom-class='body'] [data-custom-class='heading_1'] * { font-size: 20px !important; }
+      }
+
+      /* "Last updated" line */
+      body.legal-page [data-custom-class='body'] [data-custom-class='subtitle'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='subtitle'] * {
+        color: var(--muted) !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+      }
+
+      /* Links: teal accent, never default blue */
+      body.legal-page a,
+      body.legal-page a *,
+      body.legal-page [data-custom-class='body'] a,
+      body.legal-page [data-custom-class='body'] a *,
+      body.legal-page [data-custom-class='body'] [data-custom-class='link'],
+      body.legal-page [data-custom-class='body'] [data-custom-class='link'] * {
+        color: var(--accent) !important;
+        text-decoration-color: rgba(45, 212, 191, 0.45);
+        text-underline-offset: 2px;
+      }
+      body.legal-page [data-custom-class='body'] a:hover,
+      body.legal-page [data-custom-class='body'] a:hover *,
+      body.legal-page [data-custom-class='body'] a:focus-visible { color: var(--accent-hover) !important; text-decoration-color: currentColor; }
+
+      /* Lists */
+      body.legal-page [data-custom-class='body'] :is(ul, ol) { padding-left: 1.5rem !important; margin: 0.5rem 0; }
+      body.legal-page [data-custom-class='body'] li { margin: 0.25rem 0; }
+      body.legal-page [data-custom-class='body'] li::marker { color: var(--muted); }
+
+      /* Tables (Privacy Policy categories): visible borders on dark; columns fit the screen on phones */
+      body.legal-page [data-custom-class='body'] table {
+        width: 100% !important;
+        border-collapse: collapse;
+        margin: 1rem 0;
+      }
+      body.legal-page [data-custom-class='body'] :is(td, th) {
+        border: 1px solid var(--border) !important;
+        padding: 0.6rem 0.75rem !important;
+        vertical-align: top;
+      }
+      @media (max-width: 480px) {
+        body.legal-page [data-custom-class='body'] :is(td, th),
+        body.legal-page [data-custom-class='body'] :is(td, th) * { font-size: 14px !important; }
+        body.legal-page [data-custom-class='body'] :is(td, th) { padding: 0.5rem !important; }
+      }
+
+      .legal-footer {
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      .legal-footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; margin-bottom: 0.75rem; font-size: 14px; }
+    </style>
 </head>
-<body class="bg-[#050505] text-[#F9F9F9] p-6 md:p-12 max-w-4xl mx-auto font-sans leading-relaxed">
-    <a href="/" class="text-emerald-400 hover:underline mb-8 inline-block">&larr; Back to Home</a>
+<body class="legal-page">
+    <a href="/" class="legal-back">&larr; Back to Home</a>
     
-    <style>
-  [data-custom-class='body'], [data-custom-class='body'] * {
-          background: transparent !important;
-        }
-[data-custom-class='title'], [data-custom-class='title'] * {
-          font-family: Arial !important;
-font-size: 26px !important;
-color: #000000 !important;
-        }
-[data-custom-class='subtitle'], [data-custom-class='subtitle'] * {
-          font-family: Arial !important;
-color: #595959 !important;
-font-size: 14px !important;
-        }
-[data-custom-class='heading_1'], [data-custom-class='heading_1'] * {
-          font-family: Arial !important;
-font-size: 19px !important;
-color: #000000 !important;
-        }
-[data-custom-class='heading_2'], [data-custom-class='heading_2'] * {
-          font-family: Arial !important;
-font-size: 17px !important;
-color: #000000 !important;
-        }
-[data-custom-class='body_text'], [data-custom-class='body_text'] * {
-          color: #595959 !important;
-font-size: 14px !important;
-font-family: Arial !important;
-        }
-[data-custom-class='link'], [data-custom-class='link'] * {
-          color: #3030F1 !important;
-font-size: 14px !important;
-font-family: Arial !important;
-word-break: break-word !important;
-        }
-</style>
 
       <div data-custom-class="body">
       <div><div align="center" class="MsoNormal" data-custom-class="title" style="text-align: left; line-height: 1.5;"><a name="_4r5vko5di6yg"></a><strong><span style="line-height: 150%; font-size: 26px;"><h1>DISCLAIMER</h1></span></strong></div><div align="center" class="MsoNormal" style="text-align:center;line-height:150%;"><a name="_l2jmcqu2bv4x"></a></div><div align="center" class="MsoNormal" data-custom-class="subtitle" style="text-align: left; line-height: 150%;"><span style="color: rgb(127,127,127); font-size: 15px; text-align: justify;"><strong>Last updated </strong><bdt class="block-container question question-in-editor" data-id="f06b270d-4b70-bc53-bef4-2d8996dff70b" data-type="question"><strong>August 27, 2026</strong></bdt></span></div><div class="MsoNormal" style="text-align: justify; line-height: 1.5;"><br></div><div class="MsoNormal" style="text-align: justify; line-height: 1.5;"><br></div><div class="MsoNormal" data-custom-class="heading_1"><a name="_xs0r05tcjblb"></a><strong><span style="line-height: 115%; font-size: 19px;"><h2>WEBSITE DISCLAIMER</h2></span></strong></div></div><div><div class="MsoNormal" data-custom-class="body_text" style="line-height: 1.5;"><span style="color: rgb(89, 89, 89); font-size: 15px;">The information provided by <bdt class="block-container question question-in-editor" data-id="1e91c6ac-db3b-ab40-09dc-333e7d471e6c" data-type="question">Pepalign</bdt> (<bdt class="block-component"></bdt>"we," "us," or "our"<bdt class="statement-end-if-in-editor"></bdt>) on <bdt class="block-component"></bdt><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="question"><a target="_blank" data-custom-class="link" href="https://pepalign.app">https://pepalign.app</a></bdt> (the <bdt class="block-component"></bdt>"Site"<bdt class="statement-end-if-in-editor"></bdt>) and <span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-container if" data-type="if" id="0043ef2f-6d7b-8e27-e1f5-16cde0f30348"><bdt data-type="conditional-block"><bdt data-type="body">our mobile application</bdt></bdt></bdt></span></span></bdt></bdt><bdt class="statement-end-if-in-editor" data-type="close"></bdt> </bdt>is for general informational purposes only. All information on <span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-component"></bdt><span style="color: rgb(89, 89, 89); font-size: 15px;">the Site and <span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-container if" data-type="if" id="0043ef2f-6d7b-8e27-e1f5-16cde0f30348"><bdt data-type="conditional-block"><bdt data-type="body">our mobile application</bdt></bdt></bdt></span></span></bdt></bdt><bdt class="statement-end-if-in-editor" data-type="close"></bdt></bdt> </span>is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on <span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-component"></bdt><span style="color: rgb(89, 89, 89); font-size: 15px;">the Site or <span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-container if" data-type="if" id="0043ef2f-6d7b-8e27-e1f5-16cde0f30348"><bdt data-type="conditional-block"><bdt data-type="body">our mobile application</bdt></bdt></bdt></span></span></bdt></bdt><bdt class="statement-end-if-in-editor" data-type="close"></bdt></bdt></span></span>. UNDER NO CIRCUMSTANCE SHALL WE HAVE ANY LIABILITY TO YOU FOR ANY LOSS OR DAMAGE OF ANY KIND INCURRED AS A RESULT OF THE USE OF <span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-component"></bdt><span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-container if" data-type="if" id="0043ef2f-6d7b-8e27-e1f5-16cde0f30348"><bdt data-type="conditional-block"><bdt data-type="body">THE SITE OR OUR MOBILE APPLICATION</bdt></bdt></bdt></span></span></bdt></bdt><bdt class="statement-end-if-in-editor" data-type="close"></bdt></bdt></span> </span>OR RELIANCE ON ANY INFORMATION PROVIDED ON <span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-component"></bdt><span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-container if" data-type="if" id="0043ef2f-6d7b-8e27-e1f5-16cde0f30348"><bdt data-type="conditional-block"><bdt data-type="body">THE SITE AND OUR MOBILE APPLICATION</bdt></bdt></bdt></span></span></bdt></bdt><bdt class="statement-end-if-in-editor" data-type="close"></bdt></bdt></span></span></span>. YOUR USE OF <span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-component"></bdt><span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-container if" data-type="if" id="0043ef2f-6d7b-8e27-e1f5-16cde0f30348"><bdt data-type="conditional-block"><bdt data-type="body">THE SITE AND OUR MOBILE APPLICATION</bdt></bdt></bdt></span></span></bdt></bdt><bdt class="statement-end-if-in-editor" data-type="close"></bdt></bdt></span></span> </span>AND YOUR RELIANCE ON ANY INFORMATION ON <span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-component"></bdt><span style="color: rgb(89, 89, 89); font-size: 15px;"><span style="color: rgb(89, 89, 89); font-size: 15px;"><bdt class="block-container if" data-type="if" id="0043ef2f-6d7b-8e27-e1f5-16cde0f30348"><bdt data-type="conditional-block"><bdt data-type="body">THE SITE AND OUR MOBILE APPLICATION</bdt></bdt></bdt></span></span></bdt></bdt> <bdt class="statement-end-if-in-editor" data-type="close"></bdt></bdt> </span></span></span>IS SOLELY AT YOUR OWN RISK.</span></div></div><div style="line-height: 1.2;"><br></div><div><div class="MsoNormal"><a name="_x1u8x12nt00e"></a></div><bdt class="block-container if" data-type="if" id="25d6783f-eaa7-3465-7bd8-31e107cc0931"><bdt data-type="conditional-block"><bdt class="block-component" data-record-question-key="external_disclaimer_option" data-type="statement"></bdt> <bdt data-type="body"><div class="MsoNormal" data-custom-class="heading_1"><strong><span style="line-height: 115%; font-size: 19px;"><h2>EXTERNAL LINKS
@@ -72,12 +185,12 @@ IN ANY WAY BE RESPONSIBLE FOR MONITORING ANY TRANSACTION BETWEEN YOU AND THIRD-P
     </style>
       </div>
 
-    <footer class="mt-16 pt-6 border-t border-white/10 text-xs text-gray-500 text-center">
-        <nav class="mb-3 text-sm flex flex-wrap justify-center gap-x-5 gap-y-2" aria-label="Legal">
-            <a href="/privacy" class="text-emerald-400 hover:underline">Privacy</a>
-            <a href="/terms" class="text-emerald-400 hover:underline">Terms</a>
-            <a href="/contact" class="text-emerald-400 hover:underline">Contact</a>
-            <a href="/health-privacy" class="text-emerald-400 hover:underline">Consumer Health Data Privacy Policy</a>
+    <footer class="legal-footer">
+        <nav class="legal-footer-nav" aria-label="Legal">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/contact">Contact</a>
+            <a href="/health-privacy">Consumer Health Data Privacy Policy</a>
         </nav>
         &copy; 2026 PepAlign. All rights reserved.
     </footer>
