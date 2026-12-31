@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import PhoneMockup from "./PhoneMockup";
 import MicroGrid from "./MicroGrid";
 
+const APP_STORE_URL = "https://apps.apple.com/us/app/pepalign/id6818351980";
+
 export default function Hero() {
   const ref = useRef(null);
   const [scrollY, setScrollY] = useState(0);
@@ -49,7 +51,7 @@ export default function Hero() {
             className="text-[11px] font-medium uppercase tracking-[0.25em] text-[#A0A0A0]"
             style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
           >
-            System Status: Pre-Launch
+            Now on the App Store
           </span>
         </div>
 
@@ -67,6 +69,13 @@ export default function Hero() {
           <br />
           <span className="text-[#CCFF00]">SIMPLIFIED.</span>
         </h1>
+
+        <a
+          href={APP_STORE_URL}
+          className="mt-8 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#CCFF00] px-7 py-3 text-[1rem] font-semibold text-[#050505] transition-colors hover:bg-[#dbff4d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CCFF00]"
+        >
+          Download on the App Store
+        </a>
       </div>
 
       {/* Floating iPhone mockup */}
@@ -105,7 +114,7 @@ export default function Hero() {
             className="text-[11px] uppercase tracking-[0.25em] text-[#00F5FF]"
             style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
           >
-            iOS · Coming Soon
+            iOS · Available Now
           </span>
         </div>
       </div>
